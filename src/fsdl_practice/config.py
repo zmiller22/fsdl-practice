@@ -27,3 +27,10 @@ class CnnModelConfig:
     random_seed: int = 42 #TODO not used... 
 
 
+### Training configs ###
+@dataclass(frozen=True)
+class TrainingConfig:
+    epochs: int = 10
+    lr: float = 1e-3
+
+
