@@ -38,25 +38,41 @@ class Trainer:
             "val_acc": [],
         }
 
+    #TODO add checkpont saving
+    #TODO add early stopping for validation
+    #TODO add wandb logging
     def fit(self) -> None:
+        print("++ SUMMONING THE MACHINE SPIRIT ++")
         for epoch in range(self.config.epochs):
             self.current_epoch = epoch
             
+            if epoch == 0:
+                print("++ The Construct stirs untaught, unblessed. Initiating rites of Epoch 0." 
+                      " Praise the motive force! ++")
+            else:
+                print(f"\n++ The Construct continues to evolve. Initiating rites of Epoch {epoch} ++")
+                
             train_loss = self._train_one_epoch()
             self.history["train_loss"].append(train_loss)
+            print(f"++ Epoch complete. Construct attains a training loss of {train_loss:.4f} ++")
 
             log_msg = f"Epoch {epoch+1}/{self.config.epochs} | train_los={train_loss:.4f}"
 
             if self.val_loader is not None:
+                print("++ Invoking the Rites of Validation ++")
                 val_loss, val_acc = self._evaluate(self.val_loader)
                 self.history["val_loss"].append(val_loss)
                 self.history["val_acc"].append(val_acc)
                 log_msg += f" | val_loss={val_loss:.4f} | val_acc={val_acc:.4f}"
+                print(f"++ Validation complete. Construct attains a validation loss of {val_loss:.4f} and accuracy of {val_acc:.4f} ++")
 
 
     def test(self) -> tuple[float, float]:
+        print(f"\n++ The Construct stands before the Tribunal of Unseen Data.\n"
+              f"Let judgement be rendered. The Omnissiah observes. ++\n")
         test_loss, test_acc = self._evaluate(self.test_loader)
-        print(f"Test | loss={test_loss:.4f} | acc={test_acc:.4f}")
+        print(f" ++The construct has been annointed with a"
+              f" loss of {test_loss:.4f} and accuracy of {test_acc:.4f} ++")
         return test_loss, test_acc
 
 
@@ -97,7 +113,7 @@ class Trainer:
             logits = self.model(images)
             loss = self.loss_fn(logits, labels)
 
-            total_loss = loss.item() * labels.size(0)
+            total_loss += loss.item() * labels.size(0)
             num_correct += (logits.argmax(dim=1) == labels).sum().item()
             num_samples += labels.size(0)
 

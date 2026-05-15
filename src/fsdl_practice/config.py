@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 
 ### data_module configs ###
+#TODO change this to MNISTModuleConfig to be differentiated from data configs
 @dataclass(frozen=True)
 class MNISTDataConfig:
     data_root: str = "./data"
@@ -26,11 +27,18 @@ class CnnModelConfig:
     fc_dropout: float = 0.25
     random_seed: int = 42 #TODO not used... 
 
+@dataclass(frozen=True)
+class TinyCNNModelConfig:
+    conv1_channels: int = 16
+    conv2_channels: int = 32
+    kernel_size: int = 3
+    pool_size: int = 2
+
 
 ### Training configs ###
 @dataclass(frozen=True)
 class TrainingConfig:
-    epochs: int = 10
+    epochs: int = 5
     lr: float = 1e-3
 
 
